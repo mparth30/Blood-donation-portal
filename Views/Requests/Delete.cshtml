@@ -1,0 +1,11 @@
+@model BloodDonationPortal.Models.BloodRequest
+@{
+    ViewData["Title"] = "Delete Request";
+}
+<h2>Delete Request</h2>
+<p>Are you sure you want to delete the request for <strong>@Model.PatientName</strong>?</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn danger" type="submit">Delete</button>
+    <a class="btn secondary" asp-action="Index">Cancel</a>
+</form>

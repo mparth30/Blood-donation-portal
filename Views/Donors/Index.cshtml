@@ -1,0 +1,41 @@
+@using BloodDonationPortal.Models
+@model IEnumerable<Donor>
+@{
+    ViewData["Title"] = "Donors";
+}
+<h2>Donors</h2>
+<form method="get" class="filters">
+    <input name="city" placeholder="City" value="@ViewBag.City" />
+    <select name="group">
+        <option value="">-- Blood Group --</option>
+        @foreach (var g in Enum.GetValues(typeof(BloodGroup)))
+        {
+            <option value="@g" selected="@(ViewBag.Group != null && ViewBag.Group.ToString()==g.ToString())">@g</option>
+        }
+    </select>
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn secondary" asp-action="Create">Add Donor</a>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th><th>City</th><th>Group</th><th>Phone</th><th>Available</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.FullName</td>
+            <td>@d.City</td>
+            <td>@d.BloodGroup</td>
+            <td><a href="tel:@d.Phone">@d.Phone</a></td>
+            <td>@(d.IsAvailable ? "Yes" : "No")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@d.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@d.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

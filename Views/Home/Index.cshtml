@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="grid">
+    <div class="card">
+        <h2>Register as Donor</h2>
+        <p>Join the donor community and save lives.</p>
+        <a class="btn" asp-controller="Donors" asp-action="Create">Become a Donor</a>
+        <a class="link" asp-controller="Donors" asp-action="Index">View all donors</a>
+    </div>
+    <div class="card">
+        <h2>Request Blood</h2>
+        <p>Post a requirement with hospital, city, and deadline.</p>
+        <a class="btn" asp-controller="Requests" asp-action="Create">Create Request</a>
+        <a class="link" asp-controller="Requests" asp-action="Index">View requests</a>
+    </div>
+</section>

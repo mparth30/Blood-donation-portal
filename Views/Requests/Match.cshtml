@@ -1,0 +1,31 @@
+@using BloodDonationPortal.Models
+@model IEnumerable<Donor>
+@{
+    ViewData["Title"] = "Matches";
+    var req = (BloodRequest)ViewBag.Request;
+}
+<h2>Matches for @req.PatientName (@req.BloodGroup) in @req.City</h2>
+@if (!Model.Any())
+{
+    <p>No donors found. Try expanding the search city or inviting new donors to register.</p>
+}
+else
+{
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>City</th><th>Phone</th><th>Group</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.FullName</td>
+                <td>@d.City</td>
+                <td><a href="tel:@d.Phone">@d.Phone</a></td>
+                <td>@d.BloodGroup</td>
+            </tr>
+        }
+    </tbody>
+</table>
+}
+<a class="btn secondary" asp-action="Index">Back to Requests</a>

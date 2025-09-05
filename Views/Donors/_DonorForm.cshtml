@@ -1,0 +1,31 @@
+@using BloodDonationPortal.Models
+@model Donor
+<div class="field">
+    <label asp-for="FullName"></label>
+    <input asp-for="FullName" />
+    <span asp-validation-for="FullName"></span>
+</div>
+<div class="field">
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email"></span>
+</div>
+<div class="field">
+    <label asp-for="Phone"></label>
+    <input asp-for="Phone" />
+    <span asp-validation-for="Phone"></span>
+</div>
+<div class="field">
+    <label asp-for="City"></label>
+    <input asp-for="City" />
+    <span asp-validation-for="City"></span>
+</div>
+<div class="field">
+    <label asp-for="BloodGroup"></label>
+    <select asp-for="BloodGroup" asp-items="Html.GetEnumSelectList<BloodGroup>()"></select>
+    <span asp-validation-for="BloodGroup"></span>
+</div>
+<div class="field inline">
+    <input asp-for="IsAvailable" />
+    <label asp-for="IsAvailable">Available to Donate</label>
+</div>

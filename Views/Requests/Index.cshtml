@@ -1,0 +1,32 @@
+@model IEnumerable<BloodDonationPortal.Models.BloodRequest>
+@{
+    ViewData["Title"] = "Requests";
+}
+<h2>Blood Requests</h2>
+<p>
+    <a class="btn" asp-action="Create">Post a Request</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Patient</th><th>Hospital</th><th>City</th><th>Group</th><th>Units</th><th>Needed By</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.PatientName</td>
+            <td>@r.Hospital</td>
+            <td>@r.City</td>
+            <td>@r.BloodGroup</td>
+            <td>@r.UnitsNeeded</td>
+            <td>@r.NeededBy.ToString("yyyy-MM-dd")</td>
+            <td>
+                <a asp-action="Match" asp-route-id="@r.Id">Find Matches</a> |
+                <a asp-action="Delete" asp-route-id="@r.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

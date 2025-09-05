@@ -1,0 +1,36 @@
+@using BloodDonationPortal.Models
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Blood Donation Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>🩸 Blood Donation & Request Portal</h1>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Donors" asp-action="Index">Donors</a>
+            <a asp-controller="Requests" asp-action="Index">Requests</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert">@TempData["Msg"]</div>
+    }
+    @RenderBody()
+</main>
+<footer>
+    <div class="container">
+        <p>&copy; @DateTime.Now.Year - Blood Donation Portal</p>
+    </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+@RenderSection("Scripts", required: false)
+</body>
+</html>

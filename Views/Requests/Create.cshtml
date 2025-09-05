@@ -1,0 +1,47 @@
+@model BloodDonationPortal.Models.BloodRequest
+@{
+    ViewData["Title"] = "Create Request";
+}
+<h2>Create Blood Request</h2>
+<form asp-action="Create" method="post" class="form">
+    <div class="field">
+        <label asp-for="PatientName"></label>
+        <input asp-for="PatientName" />
+        <span asp-validation-for="PatientName"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Hospital"></label>
+        <input asp-for="Hospital" />
+        <span asp-validation-for="Hospital"></span>
+    </div>
+    <div class="field">
+        <label asp-for="City"></label>
+        <input asp-for="City" />
+        <span asp-validation-for="City"></span>
+    </div>
+    <div class="field">
+        <label asp-for="BloodGroup"></label>
+        <select asp-for="BloodGroup" asp-items="Html.GetEnumSelectList<BloodDonationPortal.Models.BloodGroup>()"></select>
+        <span asp-validation-for="BloodGroup"></span>
+    </div>
+    <div class="field">
+        <label asp-for="UnitsNeeded"></label>
+        <input asp-for="UnitsNeeded" type="number" min="1" max="10" />
+        <span asp-validation-for="UnitsNeeded"></span>
+    </div>
+    <div class="field">
+        <label asp-for="ContactPhone"></label>
+        <input asp-for="ContactPhone" />
+        <span asp-validation-for="ContactPhone"></span>
+    </div>
+    <div class="field">
+        <label asp-for="NeededBy"></label>
+        <input asp-for="NeededBy" type="date" />
+        <span asp-validation-for="NeededBy"></span>
+    </div>
+    <button class="btn" type="submit">Post Request</button>
+    <a class="btn secondary" asp-action="Index">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

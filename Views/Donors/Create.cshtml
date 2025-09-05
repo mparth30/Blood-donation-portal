@@ -1,0 +1,13 @@
+@model BloodDonationPortal.Models.Donor
+@{
+    ViewData["Title"] = "Register Donor";
+}
+<h2>Register Donor</h2>
+<form asp-action="Create" method="post" class="form">
+    <partial name="_DonorForm" />
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" asp-action="Index">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
