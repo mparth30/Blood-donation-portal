@@ -35,7 +35,7 @@ Models/           // Donor, BloodRequest, BloodGroup enum
 Views/            // Razor views (CRUD + match)
 wwwroot/          // Static files (CSS/JS)
 Program.cs        // App bootstrap
-appsettings.json  // Connection string
+appsettings.json  // Connection strings
 ```
 
 ## Notes
